@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة سند | Sanad - دليلك الذكي لكل خدمة تحتاجها</title>
+    <meta name="description" content="منصة سند متعددة الخدمات تجمع لك الدليل المحلي الشامل، أمهر الفنيين والمهنيين، الخدمات الرقمية، وقسم المفقودات في تجربة عربية سريعة وموثوقة.">
+
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        royal: {
+                            950: '#040D1D',
+                            900: '#061329',
+                            800: '#0A1E42',
+                            700: '#0D2B63',
+                            600: '#133B85',
+                            500: '#1D4ED8',
+                        },
+                        gold: {
+                            400: '#FFC107',
+                            500: '#F5B800',
+                            600: '#D9A000',
+                        },
+                        ice: '#F4F7FB',
+                        cyanHighlight: '#38BDF8',
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 10px 30px -5px rgba(245, 184, 0, 0.35)',
+                        'royal-card': '0 20px 40px -15px rgba(6, 19, 41, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Minimal Animations & Grid Pattern -->
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Subtle geometric grid background for Dark Royal sections */
+        .bg-royal-grid {
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Gentle floating animation for phone mockup */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        /* Scroll reveal utility classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-white text-royal-900 antialiased selection:bg-gold-500 selection:text-royal-950">
+
+    <!-- ==================== 1. STICKY NAVIGATION BAR ==================== -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-royal-900/85 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo Mark & Brand Name -->
+                <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-royal-700 to-royal-950 border border-gold-500/40 flex items-center justify-center shadow-lg group-hover:border-gold-400 transition-colors">
+                        <!-- Custom Inline SVG Logo: Geometric Shield + Helping Hand -->
+                        <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M18 3L5 8.5V17.5C5 25.3 10.5 32.3 18 34C25.5 32.3 31 25.3 31 17.5V8.5L18 3Z" stroke="#F5B800" stroke-width="2.2" stroke-linejoin="round" fill="rgba(245, 184, 0, 0.12)"/>
+                            <path d="M12.5 19.5L16.2 23.2L24 14.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="18" cy="10.5" r="1.8" fill="#38BDF8"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-extrabold text-white tracking-tight leading-none">منصة سند</span>
+                        <span class="text-[11px] font-semibold text-gold-400 tracking-wider uppercase mt-0.5">SANAD PLATFORM</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8" aria-label="التنقل الرئيسي">
+                    <a href="#home" class="text-sm font-semibold text-white hover:text-gold-400 transition-colors">الرئيسية</a>
+                    <a href="#services" class="text-sm font-semibold text-slate-200 hover:text-gold-400 transition-colors">الخدمات</a>
+                    <a href="#features" class="text-sm font-semibold text-slate-200 hover:text-gold-400 transition-colors">المميزات</a>
+                    <a href="#how-it-works" class="text-sm font-semibold text-slate-200 hover:text-gold-400 transition-colors">كيف نعمل</a>
+                    <a href="#contact" class="text-sm font-semibold text-slate-200 hover:text-gold-400 transition-colors">تواصل معنا</a>
+                </nav>
+
+                <!-- Desktop CTA Button -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button type="button" onclick="triggerDownloadToast()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 text-royal-950 font-bold text-sm shadow-gold-glow hover:brightness-105 active:scale-95 transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+                        </svg>
+                        <span>حمّل التطبيق</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" type="button" aria-label="فتح القائمة" aria-expanded="false" class="md:hidden p-2.5 rounded-xl text-white bg-white/10 hover:bg-white/20 transition-colors focus:outline-none">
+                    <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-royal-950/95 backdrop-blur-xl border-t border-white/10">
+            <div class="px-4 pt-3 pb-6 space-y-2">
+                <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-bold text-white hover:bg-white/10 transition-colors">الرئيسية</a>
+                <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-white/10 transition-colors">الخدمات</a>
+                <a href="#features" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-white/10 transition-colors">المميزات</a>
+                <a href="#how-it-works" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-white/10 transition-colors">كيف نعمل</a>
+                <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-white/10 transition-colors">تواصل معنا</a>
+                <div class="pt-3">
+                    <button type="button" onclick="triggerDownloadToast()" class="w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 text-royal-950 font-bold text-base shadow-gold-glow">
+                        <span>حمّل التطبيق الآن</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="home" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-gradient-to-b from-royal-950 via-royal-900 to-royal-800 bg-royal-grid overflow-hidden">
+        <!-- Decorative Radial Glows -->
+        <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-royal-600/30 blur-3xl"></div>
+        <div class="pointer-events-none absolute bottom-0 left-0 w-[28rem] h-[28rem] rounded-full bg-cyanHighlight/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute top-1/2 left-1/3 w-72 h-72 rounded-full bg-gold-500/10 blur-3xl"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Right Side (Content in RTL) -->
+                <div class="lg:col-span-7 text-center lg:text-right">
+                    <!-- Subtle Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm mb-6">
+                        <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                        <span class="text-xs sm:text-sm font-bold text-gold-400">منصتك المحلية المتكاملة</span>
+                    </div>
+
+                    <!-- Bold Headline -->
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight mb-6">
+                        سند.. دليلك الذكي لكل
+                        <span class="text-transparent bg-clip-text bg-gradient-to-l from-gold-400 via-amber-300 to-gold-500">خدمة تحتاجها</span>
+                    </h1>
+
+                    <!-- Subheadline -->
+                    <p class="text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8 font-normal">
+                        منصة متعددة الخدمات تجمع لك الدليل المحلي الشامل، أمهر الفنيين والمهنيين، الخدمات الرقمية، وقسم المفقودات في تجربة عربية سريعة وموثوقة.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-12">
+                        <button type="button" onclick="triggerDownloadToast()" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-gradient-to-l from-gold-500 to-gold-400 text-royal-950 font-extrabold text-base shadow-gold-glow hover:brightness-105 active:scale-95 transition-all">
+                            <!-- Google Play SVG Icon -->
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 010 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+                            </svg>
+                            <span>تحميل التطبيق</span>
+                        </button>
+
+                        <a href="#services" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl border-2 border-white/25 bg-white/5 text-white font-bold text-base hover:bg-white/15 hover:border-white/40 transition-all">
+                            <span>استكشف الخدمات</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Key Metrics Row (Animated Counters) -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/10">
+                        <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="text-2xl sm:text-3xl font-black text-gold-400" dir="ltr">
+                                +<span class="counter" data-target="500">0</span>
+                            </div>
+                            <div class="text-xs sm:text-sm text-slate-300 font-semibold mt-1">مقدم خدمة</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="text-2xl sm:text-3xl font-black text-white" dir="ltr">
+                                +<span class="counter" data-target="10">0</span>K
+                            </div>
+                            <div class="text-xs sm:text-sm text-slate-300 font-semibold mt-1">مستخدم نشط</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="text-2xl sm:text-3xl font-black text-cyanHighlight" dir="ltr">24/7</div>
+                            <div class="text-xs sm:text-sm text-slate-300 font-semibold mt-1">دعم متواصل</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="text-2xl sm:text-3xl font-black text-white">
+                                <span class="counter" data-target="4">0</span>
+                            </div>
+                            <div class="text-xs sm:text-sm text-slate-300 font-semibold mt-1">أقسام رئيسية</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Left Side (Interactive Smartphone UI Mockup in RTL) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-[330px] animate-float">
+                        <!-- Outer Glow behind phone -->
+                        <div class="absolute -inset-4 rounded-[3rem] bg-gradient-to-tr from-gold-500/25 via-cyanHighlight/20 to-royal-500/30 blur-2xl"></div>
+
+                        <!-- Smartphone Frame -->
+                        <div class="relative rounded-[2.6rem] bg-royal-950 p-3 shadow-2xl border-[5px] border-slate-700/80">
+                            <!-- Phone Notch -->
+                            <div class="w-28 h-5 bg-royal-950 rounded-b-2xl mx-auto absolute top-3 inset-x-0 z-20 flex items-center justify-center gap-2">
+                                <span class="w-10 h-1 rounded-full bg-slate-800"></span>
+                                <span class="w-2 h-2 rounded-full bg-royal-700"></span>
+                            </div>
+
+                            <!-- Phone Screen -->
+                            <div class="rounded-[2rem] bg-ice overflow-hidden shadow-inner">
+                                <!-- App Header (Dark Royal Blue) -->
+                                <div class="bg-gradient-to-br from-royal-900 to-royal-700 pt-9 pb-5 px-4 text-white">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div>
+                                            <p class="text-[11px] text-slate-300">أهلاً بك في</p>
+                                            <h3 class="text-base font-extrabold text-white flex items-center gap-1.5">
+                                                منصة سند
+                                                <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                                            </h3>
+                                        </div>
+                                        <div class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center">
+                                            <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+
+                                    <!-- App Search Bar -->
+                                    <div class="flex items-center gap-2 bg-white/15 backdrop-blur-sm rounded-xl px-3 py-2 border border-white/15">
+                                        <svg class="w-4 h-4 text-slate-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
+                                        </svg>
+                                        <span class="text-xs text-slate-200 truncate">ابحث عن فني، متجر، أو خدمة...</span>
+                                    </div>
+                                </div>
+
+                                <!-- App Body -->
+                                <div class="p-4 space-y-4">
+                                    <!-- Quick Services Grid -->
+                                    <div>
+                                        <div class="flex items-center justify-between mb-2.5">
+                                            <span class="text-xs font-extrabold text-royal-900">الأقسام الرئيسية</span>
+                                            <span class="text-[11px] font-bold text-royal-600">عرض الكل</span>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-2.5">
+                                            <!-- Card 1 -->
+                                            <button type="button" onclick="openServiceModal('directory')" class="text-right p-3 rounded-2xl bg-white shadow-sm border border-slate-100 hover:border-royal-500/40 transition-all">
+                                                <div class="w-8 h-8 rounded-xl bg-blue-100 text-royal-700 flex items-center justify-center mb-2">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                                    </svg>
+                                                </div>
+                                                <div class="text-xs font-extrabold text-royal-900">الدليل المحلي</div>
+                                                <div class="text-[10px] text-slate-500">متاجر ومراكز</div>
+                                            </button>
+                                            <!-- Card 2 -->
+                                            <button type="button" onclick="openServiceModal('technicians')" class="text-right p-3 rounded-2xl bg-white shadow-sm border border-slate-100 hover:border-gold-500/50 transition-all">
+                                                <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-2">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+                                                    </svg>
+                                                </div>
+                                                <div class="text-xs font-extrabold text-royal-900">الفنيين</div>
+                                                <div class="text-[10px] text-slate-500">صيانة ومهن</div>
+                                            </button>
+                                            <!-- Card 3 -->
+                                            <button type="button" onclick="openServiceModal('lostfound')" class="text-right p-3 rounded-2xl bg-white shadow-sm border border-slate-100 hover:border-emerald-400/50 transition-all">
+                                                <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-2">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                                    </svg>
+                                                </div>
+                                                <div class="text-xs font-extrabold text-royal-900">المفقودات</div>
+                                                <div class="text-[10px] text-slate-500">بلاغات فورية</div>
+                                            </button>
+                                            <!-- Card 4 -->
+                                            <button type="button" onclick="openServiceModal('digital')" class="text-right p-3 rounded-2xl bg-white shadow-sm border border-slate-100 hover:border-sky-400/50 transition-all">
+                                                <div class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center mb-2">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                                    </svg>
+                                                </div>
+                                                <div class="text-xs font-extrabold text-royal-900">خدمات رقمية</div>
+                                                <div class="text-[10px] text-slate-500">حلول إلكترونية</div>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Featured Verified Technician Card -->
+                                    <div class="p-3 rounded-2xl bg-royal-900 text-white shadow-md">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-400 border border-gold-400/30">فني موثّق</span>
+                                            <span class="text-[11px] font-bold text-gold-400 flex items-center gap-0.5">
+                                                ★ 4.9
+                                            </span>
+                                        </div>
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-royal-600 to-cyanHighlight/80 flex items-center justify-center font-extrabold text-sm shrink-0">
+                                                م.ع
+                                            </div>
+                                            <div class="min-w-0 flex-1">
+                                                <div class="text-xs font-bold truncate">م. عبدالله السالم</div>
+                                                <div class="text-[10px] text-slate-300 truncate">صيانة تكييف وكهرباء منازل</div>
+                                            </div>
+                                            <span class="px-2.5 py-1 rounded-lg bg-gold-500 text-royal-950 text-[10px] font-extrabold">تواصل</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. CORE SERVICES SECTION ==================== -->
+    <section id="services" class="py-20 lg:py-28 bg-[#F8FAFC]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-royal-900/5 text-royal-700 font-bold text-xs sm:text-sm mb-3">خدماتنا الأساسية</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-royal-900 mb-4">خدمات منصة سند</h2>
+                <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                    أربعة أقسام رئيسية صُممت بعناية لتلبية احتياجاتك اليومية والرقمية والمجتمعية في مكان واحد وبأعلى معايير الموثوقية.
+                </p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+                
+                <!-- Service 1: الدليل المحلي الشامل -->
+                <div class="reveal group bg-white rounded-3xl p-7 border border-slate-200/80 shadow-royal-card hover:-translate-y-1.5 hover:border-royal-600/40 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-royal-900 text-gold-400 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform shadow-md">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-royal-900 mb-3">الدليل المحلي الشامل</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            استكشف المتاجر، المراكز، والخدمات القريبة منك ببيانات محدثة وخرائط دقيقة وساعات عمل واضحة.
+                        </p>
+                    </div>
+                    <button type="button" onclick="openServiceModal('directory')" class="w-full py-3 px-4 rounded-xl bg-ice text-royal-800 font-bold text-sm hover:bg-royal-900 hover:text-white transition-colors flex items-center justify-center gap-2">
+                        <span>التفاصيل</span>
+                        <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Service 2: الفنيين والمهنيين -->
+                <div class="reveal group bg-white rounded-3xl p-7 border border-slate-200/80 shadow-royal-card hover:-translate-y-1.5 hover:border-royal-600/40 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-royal-900 text-gold-400 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform shadow-md">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-royal-900 mb-3">الفنيين والمهنيين</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            تواصل مع أمهر فنيي الصيانة، الكهرباء، السباكة، والتكييف بتقييمات حقيقية وموثوقة من المستخدمين.
+                        </p>
+                    </div>
+                    <button type="button" onclick="openServiceModal('technicians')" class="w-full py-3 px-4 rounded-xl bg-ice text-royal-800 font-bold text-sm hover:bg-royal-900 hover:text-white transition-colors flex items-center justify-center gap-2">
+                        <span>التفاصيل</span>
+                        <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Service 3: قسم المفقودات والمعثورات -->
+                <div class="reveal group bg-white rounded-3xl p-7 border border-slate-200/80 shadow-royal-card hover:-translate-y-1.5 hover:border-royal-600/40 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-royal-900 text-gold-400 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform shadow-md">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-royal-900 mb-3">المفقودات والمعثورات</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            مساحة مجتمعية للإبلاغ السريع عن المفقودات والوثائق وتسهيل إرجاعها لأصحابها بأمان وخصوصية.
+                        </p>
+                    </div>
+                    <button type="button" onclick="openServiceModal('lostfound')" class="w-full py-3 px-4 rounded-xl bg-ice text-royal-800 font-bold text-sm hover:bg-royal-900 hover:text-white transition-colors flex items-center justify-center gap-2">
+                        <span>التفاصيل</span>
+                        <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Service 4: الخدمات الرقمية -->
+                <div class="reveal group bg-white rounded-3xl p-7 border border-slate-200/80 shadow-royal-card hover:-translate-y-1.5 hover:border-royal-600/40 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-royal-900 text-gold-400 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform shadow-md">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-royal-900 mb-3">الخدمات الرقمية</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            حلول إلكترونية وتقنية موثوقة لإنجاز معاملاتك الرقمية، التصميم، والدعم التقني بسرعة وأمان.
+                        </p>
+                    </div>
+                    <button type="button" onclick="openServiceModal('digital')" class="w-full py-3 px-4 rounded-xl bg-ice text-royal-800 font-bold text-sm hover:bg-royal-900 hover:text-white transition-colors flex items-center justify-center gap-2">
+                        <span>التفاصيل</span>
+                        <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. FEATURES / WHY SANAD SECTION ==================== -->
+    <section id="features" class="relative py-20 lg:py-28 bg-gradient-to-br from-royal-950 via-royal-900 to-royal-800 bg-royal-grid text-white overflow-hidden">
+        <!-- Subtle Glow -->
+        <div class="pointer-events-none absolute top-0 left-1/4 w-96 h-96 rounded-full bg-royal-600/20 blur-3xl"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-400 font-bold text-xs sm:text-sm mb-3">قيمتنا المضافة</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mb-4">لماذا تختار منصة سند؟</h2>
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                    نجمع بين التقنية الحديثة وفهم احتياجات المجتمع المحلي لنقدم لك تجربة استثنائية ترتكز على الثقة والسرعة.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Feature 1 -->
+                <div class="reveal p-7 rounded-3xl bg-white/[0.06] backdrop-blur-md border border-white/10 hover:border-gold-400/40 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-gold-500/15 text-gold-400 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-white mb-2.5">موثوقية عالية والتحقق</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        نتحقق من بيانات مقدمي الخدمات والفنيين لضمان تعامل آمن وجودة عالية في كل طلب.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="reveal p-7 rounded-3xl bg-white/[0.06] backdrop-blur-md border border-white/10 hover:border-cyanHighlight/40 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-cyanHighlight/15 text-cyanHighlight flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-white mb-2.5">سرعة البحث والوصول</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        محرك بحث ذكي وتصنيفات دقيقة توصلك إلى الخدمة أو الفني الأقرب إليك خلال ثوانٍ.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="reveal p-7 rounded-3xl bg-white/[0.06] backdrop-blur-md border border-white/10 hover:border-gold-400/40 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-gold-500/15 text-gold-400 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-white mb-2.5">واجهة عربية سلسة</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        تصميم عصري متجاوب بالكامل ومصمم خصيصاً للمستخدم العربي لسهولة التصفح والاستخدام.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="reveal p-7 rounded-3xl bg-white/[0.06] backdrop-blur-md border border-white/10 hover:border-cyanHighlight/40 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-cyanHighlight/15 text-cyanHighlight flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-white mb-2.5">أمان وخصوصية لبياناتك</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        نلتزم بحماية خصوصية معلوماتك وتأمين تواصلك داخل المنصة وفق أحدث معايير الأمان.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. HOW IT WORKS SECTION ==================== -->
+    <section id="how-it-works" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-royal-900/5 text-royal-700 font-bold text-xs sm:text-sm mb-3">خطوات بسيطة</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-royal-900 mb-4">كيف تبدأ مع سند؟</h2>
+                <p class="text-slate-600 text-base sm:text-lg">ثلاث خطوات سريعة تفصلك عن الحصول على الخدمة التي تحتاجها بكل يسر.</p>
+            </div>
+
+            <!-- 3-Step Timeline -->
+            <div class="relative grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+                <!-- Connector Line (Desktop) -->
+                <div class="hidden md:block absolute top-10 right-[16%] left-[16%] h-0.5 bg-gradient-to-l from-royal-700/20 via-gold-500/60 to-royal-700/20"></div>
+
+                <!-- Step 1 -->
+                <div class="reveal relative text-center flex flex-col items-center">
+                    <div class="relative z-10 w-20 h-20 rounded-3xl bg-royal-900 border-2 border-gold-400 text-gold-400 flex items-center justify-center text-2xl font-black shadow-lg mb-6">
+                        01
+                    </div>
+                    <h3 class="text-xl font-extrabold text-royal-900 mb-2.5">حمّل التطبيق أو تصفح المنصة</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed max-w-xs">
+                        ابدأ بتحميل تطبيق سند على هاتفك أو تصفح أقسام المنصة مباشرة عبر موقعنا الإلكتروني.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="reveal relative text-center flex flex-col items-center">
+                    <div class="relative z-10 w-20 h-20 rounded-3xl bg-royal-900 border-2 border-gold-400 text-gold-400 flex items-center justify-center text-2xl font-black shadow-lg mb-6">
+                        02
+                    </div>
+                    <h3 class="text-xl font-extrabold text-royal-900 mb-2.5">ابحث عن الخدمة أو الفني</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed max-w-xs">
+                        اختر القسم المناسب، قارن بين مقدمي الخدمات والتقييمات، وحدد الخيار الأنسب لاحتياجك.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="reveal relative text-center flex flex-col items-center">
+                    <div class="relative z-10 w-20 h-20 rounded-3xl bg-royal-900 border-2 border-gold-400 text-gold-400 flex items-center justify-center text-2xl font-black shadow-lg mb-6">
+                        03
+                    </div>
+                    <h3 class="text-xl font-extrabold text-royal-900 mb-2.5">تواصل مباشرة وأنجز طلبك</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed max-w-xs">
+                        تواصل مع مقدم الخدمة مباشرة بضغطة زر وأنجز طلبك بكل سهولة وموثوقية.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. APP DOWNLOAD CTA BANNER ==================== -->
+    <section class="py-10 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-7xl mx-auto reveal">
+            <div class="relative rounded-[2.5rem] bg-gradient-to-l from-royal-950 via-royal-900 to-royal-700 p-8 sm:p-12 lg:p-16 overflow-hidden shadow-2xl border border-royal-600/40">
+                <!-- Gold Accent Glows -->
+                <div class="pointer-events-none absolute -top-20 -left-20 w-72 h-72 rounded-full bg-gold-500/20 blur-3xl"></div>
+                <div class="pointer-events-none absolute -bottom-20 right-10 w-72 h-72 rounded-full bg-cyanHighlight/15 blur-3xl"></div>
+
+                <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-right">
+                    <div class="max-w-2xl">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold mb-4 border border-gold-400/30">متوفر الآن على Android</span>
+                        <h2 class="text-2xl sm:text-4xl font-black text-white mb-4 leading-tight">
+                            اجعل خدماتك اليومية أقرب إليك مع تطبيق سند
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            حمّل التطبيق الآن واستمتع بتجربة سريعة، أو انضم إلينا كمقدم خدمة ووسّع قاعدة عملائك في منطقتك.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center gap-4 shrink-0 w-full sm:w-auto">
+                        <button type="button" onclick="triggerDownloadToast()" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-gradient-to-l from-gold-500 to-gold-400 text-royal-950 font-extrabold text-base shadow-gold-glow hover:brightness-105 active:scale-95 transition-all">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 010 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+                            </svg>
+                            <span>تحميل من Google Play</span>
+                        </button>
+
+                        <a href="#contact" onclick="selectProviderOption()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl border-2 border-white/25 bg-white/10 text-white font-bold text-base hover:bg-white/20 transition-all">
+                            <span>انضم كمقدم خدمة</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. CONTACT & JOIN US SECTION ==================== -->
+    <section id="contact" class="py-20 lg:py-28 bg-ice">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-royal-900/5 text-royal-700 font-bold text-xs sm:text-sm mb-3">يسعدنا تواصلك</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-royal-900 mb-4">تواصل معنا</h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    هل لديك استفسار، اقتراح، أو ترغب في الانضمام كمقدم خدمة في منصة سند؟ فريقنا جاهز للرد عليك.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Contact Info Cards -->
+                <div class="lg:col-span-5 space-y-5 reveal">
+                    <!-- Website Card -->
+                    <div class="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-sm flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-royal-900 text-gold-400 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-extrabold text-royal-900 mb-1">الموقع الإلكتروني</h3>
+                            <a href="https://mysanad.pro" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-royal-600 hover:text-gold-600 transition-colors" dir="ltr">mysanad.pro</a>
+                        </div>
+                    </div>
+
+                    <!-- Email Card -->
+                    <div class="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-sm flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-royal-900 text-gold-400 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-extrabold text-royal-900 mb-1">البريد الإلكتروني</h3>
+                            <a href="mailto:info@mysanad.pro" class="text-sm font-semibold text-royal-600 hover:text-gold-600 transition-colors" dir="ltr">info@mysanad.pro</a>
+                        </div>
+                    </div>
+
+                    <!-- Working Hours Card -->
+                    <div class="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-sm flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-royal-900 text-gold-400 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-extrabold text-royal-900 mb-1">ساعات الدعم والعمل</h3>
+                            <p class="text-sm text-slate-600 font-medium">دعم فني متواصل على مدار الساعة (24/7)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Contact / Registration Form -->
+                <div class="lg:col-span-7 reveal">
+                    <form id="contact-form" novalidate class="bg-white rounded-3xl p-7 sm:p-9 border border-slate-200/80 shadow-royal-card space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="full-name" class="block text-sm font-bold text-royal-900 mb-2">الاسم الكامل <span class="text-red-500">*</span></label>
+                                <input type="text" id="full-name" name="fullName" required placeholder="مثال: أحمد محمد" class="w-full px-4 py-3.5 rounded-xl bg-ice border border-slate-200 text-royal-900 text-sm focus:outline-none focus:border-royal-600 focus:ring-2 focus:ring-royal-600/20 transition-all">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-bold text-royal-900 mb-2">رقم الهاتف <span class="text-red-500">*</span></label>
+                                <input type="tel" id="phone" name="phone" required placeholder="مثال: 77XXXXXXX" class="w-full px-4 py-3.5 rounded-xl bg-ice border border-slate-200 text-royal-900 text-sm focus:outline-none focus:border-royal-600 focus:ring-2 focus:ring-royal-600/20 transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="request-type" class="block text-sm font-bold text-royal-900 mb-2">نوع الطلب</label>
+                            <select id="request-type" name="requestType" class="w-full px-4 py-3.5 rounded-xl bg-ice border border-slate-200 text-royal-900 text-sm font-semibold focus:outline-none focus:border-royal-600 focus:ring-2 focus:ring-royal-600/20 transition-all">
+                                <option value="استفسار عام">استفسار عام</option>
+                                <option value="تسجيل كمقدم خدمة">تسجيل كمقدم خدمة</option>
+                                <option value="دعم فني">دعم فني</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-bold text-royal-900 mb-2">الرسالة <span class="text-red-500">*</span></label>
+                            <textarea id="message" name="message" rows="4" required placeholder="اكتب تفاصيل استفسارك أو مجالك المهني هنا..." class="w-full px-4 py-3.5 rounded-xl bg-ice border border-slate-200 text-royal-900 text-sm focus:outline-none focus:border-royal-600 focus:ring-2 focus:ring-royal-600/20 transition-all resize-none"></textarea>
+                        </div>
+
+                        <!-- Validation Error Banner -->
+                        <div id="form-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-semibold">
+                            يرجى تعبئة جميع الحقول المطلوبة بشكل صحيح.
+                        </div>
+
+                        <!-- Success Message Banner -->
+                        <div id="form-success" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-bold flex items-center gap-3">
+                            <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>تم استلام رسالتك بنجاح! سيتواصل معك فريق منصة سند في أقرب وقت.</span>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 px-6 rounded-xl bg-royal-900 hover:bg-royal-800 text-white font-extrabold text-base shadow-lg active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+                            <span>إرسال الطلب</span>
+                            <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. FOOTER ==================== -->
+    <footer class="bg-royal-950 text-slate-300 pt-16 pb-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Brand Column -->
+                <div class="lg:col-span-1">
+                    <a href="#home" class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-royal-900 border border-gold-500/40 flex items-center justify-center">
+                            <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18 3L5 8.5V17.5C5 25.3 10.5 32.3 18 34C25.5 32.3 31 25.3 31 17.5V8.5L18 3Z" stroke="#F5B800" stroke-width="2.2" stroke-linejoin="round" fill="rgba(245, 184, 0, 0.12)"/>
+                                <path d="M12.5 19.5L16.2 23.2L24 14.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="text-lg font-extrabold text-white block leading-none">منصة سند</span>
+                            <span class="text-[10px] font-semibold text-gold-400 tracking-wider">SANAD</span>
+                        </div>
+                    </a>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-5">
+                        دليلك الذكي لكل خدمة تحتاجها؛ نجمع الدليل المحلي، الفنيين الموثوقين، الخدمات الرقمية، والمفقودات في منصة واحدة.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-extrabold text-base mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="hover:text-gold-400 transition-colors">الرئيسية</a></li>
+                        <li><a href="#services" class="hover:text-gold-400 transition-colors">الخدمات</a></li>
+                        <li><a href="#features" class="hover:text-gold-400 transition-colors">المميزات</a></li>
+                        <li><a href="#how-it-works" class="hover:text-gold-400 transition-colors">كيف نعمل</a></li>
+                        <li><a href="#contact" class="hover:text-gold-400 transition-colors">تواصل معنا</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services Links -->
+                <div>
+                    <h4 class="text-white font-extrabold text-base mb-4">أقسام المنصة</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button type="button" onclick="openServiceModal('directory')" class="hover:text-gold-400 transition-colors">الدليل المحلي الشامل</button></li>
+                        <li><button type="button" onclick="openServiceModal('technicians')" class="hover:text-gold-400 transition-colors">الفنيين والمهنيين</button></li>
+                        <li><button type="button" onclick="openServiceModal('lostfound')" class="hover:text-gold-400 transition-colors">قسم المفقودات والمعثورات</button></li>
+                        <li><button type="button" onclick="openServiceModal('digital')" class="hover:text-gold-400 transition-colors">الخدمات الرقمية</button></li>
+                    </ul>
+                </div>
+
+                <!-- Social & App -->
+                <div>
+                    <h4 class="text-white font-extrabold text-base mb-4">تابعنا على</h4>
+                    <div class="flex items-center gap-3 mb-5">
+                        <a href="#contact" aria-label="فيسبوك" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gold-500 hover:text-royal-950 transition-all">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                        </a>
+                        <a href="#contact" aria-label="تويتر / إكس" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gold-500 hover:text-royal-950 transition-all">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="#contact" aria-label="إنستغرام" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gold-500 hover:text-royal-950 transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                        </a>
+                    </div>
+                    <p class="text-xs text-slate-400" dir="ltr">mysanad.pro • info@mysanad.pro</p>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="pt-8 text-center text-xs sm:text-sm text-slate-400">
+                © 2026 منصة سند | Sanad. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== INTERACTIVE SERVICE DETAILS MODAL ==================== -->
+    <div id="service-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-royal-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="relative w-full max-w-lg rounded-3xl bg-white p-6 sm:p-8 shadow-2xl border border-slate-200">
+            <!-- Close Button -->
+            <button type="button" onclick="closeServiceModal()" aria-label="إغلاق" class="absolute top-5 left-5 w-9 h-9 rounded-xl bg-ice text-royal-900 hover:bg-royal-900 hover:text-white flex items-center justify-center transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <span id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-gold-500/15 text-amber-700 text-xs font-bold mb-3">قسم رئيسي</span>
+            <h3 id="modal-title" class="text-2xl font-black text-royal-900 mb-3"></h3>
+            <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed mb-5"></p>
+
+            <div class="bg-ice rounded-2xl p-4 mb-6">
+                <h4 class="text-xs font-extrabold text-royal-800 mb-3">أبرز الخدمات الفرعية المتاحة:</h4>
+                <ul id="modal-list" class="space-y-2 text-sm text-royal-900 font-semibold"></ul>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button type="button" onclick="closeServiceModal(); triggerDownloadToast();" class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 text-royal-950 font-extrabold text-sm shadow-gold-glow hover:brightness-105 transition-all">
+                    اطلب عبر التطبيق
+                </button>
+                <a href="#contact" onclick="closeServiceModal()" class="flex-1 py-3 px-5 rounded-xl bg-royal-900 text-white font-bold text-sm text-center hover:bg-royal-800 transition-colors">
+                    تواصل معنا
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-3 px-5 py-3.5 rounded-2xl bg-royal-950 text-white border border-gold-400/40 shadow-2xl max-w-[92vw]">
+        <span class="w-2.5 h-2.5 rounded-full bg-gold-400 shrink-0 animate-pulse"></span>
+        <span id="toast-message" class="text-sm font-bold">جارٍ تحويلك إلى متجر Google Play لتحميل تطبيق سند...</span>
+    </div>
+
+    <!-- ==================== VANILLA JAVASCRIPT ==================== -->
+    <script>
+        // 1. Mobile Drawer Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const hamburgerIcon = document.getElementById('hamburger-icon');
+        const closeIcon = document.getElementById('close-icon');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            hamburgerIcon.classList.toggle('hidden', !isHidden);
+            closeIcon.classList.toggle('hidden', isHidden);
+            mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+            });
+        });
+
+        // 2. Service Details Modal Data & Logic
+        const servicesData = {
+            directory: {
+                badge: 'الدليل المحلي',
+                title: 'الدليل المحلي الشامل',
+                desc: 'دليل متكامل يتيح لك الوصول السريع إلى المتاجر، العيادات، المطاعم، والمراكز الخدمية القريبة منك مع بيانات تواصل محدثة ومواقع دقيقة.',
+                items: [
+                    '• المتاجر والمراكز التجارية ومواقعها على الخريطة',
+                    '• العيادات والمراكز الطبية والصيدليات المناوبة',
+                    '• المكاتب الخدمية، العقارات، ووكالات السفر',
+                    '• تقييمات المستخدمين وأوقات الدوام المحدثة'
+                ]
+            },
+            technicians: {
+                badge: 'الصيانة والمهن',
+                title: 'الفنيين والمهنيين',
+                desc: 'نوفر لك قائمة موثوقة من أمهر الفنيين والمهنيين في مختلف التخصصات المنزلية والهندسية مع إمكانية التواصل المباشر.',
+                items: [
+                    '• فنيو الكهرباء والسباكة والتكييف والتبريد',
+                    '• صيانة الأجهزة المنزلية والإلكترونيات',
+                    '• أعمال النجارة، الحدادة، والدهانات والديكور',
+                    '• تقييمات حقيقية وتوثيق لهوية مقدم الخدمة'
+                ]
+            },
+            lostfound: {
+                badge: 'خدمة مجتمعية',
+                title: 'قسم المفقودات والمعثورات',
+                desc: 'مبادرة مجتمعية تسهل الإبلاغ عن المفقودات أو المعثورات والبحث عنها بسرعة لإعادتها إلى أصحابها بأمان.',
+                items: [
+                    '• الإبلاغ الفوري عن الوثائق الرسمية والبطاقات',
+                    '• نشر تفاصيل المفقودات الشخصية والهواتف',
+                    '• البحث السريع حسب المدينة أو المنطقة',
+                    '• آلية تواصل آمنة تحفظ خصوصية الأطراف'
+                ]
+            },
+            digital: {
+                badge: 'حلول تقنية',
+                title: 'الخدمات الرقمية',
+                desc: 'باقة من الخدمات الإلكترونية والتقنية الموثوقة لإنجاز معاملاتك ومشاريعك الرقمية باحترافية وسرعة.',
+                items: [
+                    '• التصميم الجرافيكي والهويات البصرية',
+                    '• تطوير المواقع والتطبيقات والدعم التقني',
+                    '• إنجاز المعاملات والخدمات الإلكترونية عن بُعد',
+                    '• استشارات تقنية وحلول للأعمال الصغيرة'
+                ]
+            }
+        };
+
+        const modal = document.getElementById('service-modal');
+        const modalBadge = document.getElementById('modal-badge');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalList = document.getElementById('modal-list');
+
+        function openServiceModal(key) {
+            const data = servicesData[key];
+            if (!data) return;
+            modalBadge.textContent = data.badge;
+            modalTitle.textContent = data.title;
+            modalDesc.textContent = data.desc;
+            modalList.innerHTML = data.items.map(item => `<li>${item}</li>`).join('');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeServiceModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on backdrop click or Escape key
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeServiceModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeServiceModal();
+        });
+
+        // 3. Toast Notification for App Download
+        let toastTimeout;
+        function triggerDownloadToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+        }
+
+        // Pre-select "تسجيل كمقدم خدمة" when clicking CTA button
+        function selectProviderOption() {
+            const select = document.getElementById('request-type');
+            if (select) select.value = 'تسجيل كمقدم خدمة';
+        }
+
+        // 4. Contact Form Validation & Submission
+        const contactForm = document.getElementById('contact-form');
+        const formError = document.getElementById('form-error');
+        const formSuccess = document.getElementById('form-success');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fullName = document.getElementById('full-name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            if (!fullName || !phone || !message) {
+                formError.classList.remove('hidden');
+                formSuccess.classList.add('hidden');
+                return;
+            }
+
+            formError.classList.add('hidden');
+            formSuccess.classList.remove('hidden');
+            contactForm.reset();
+        });
+
+        // 5. Animated Counters on Load
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = Number(counter.getAttribute('data-target'));
+                const duration = 1200;
+                const startTime = performance.now();
+
+                function update(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    counter.textContent = Math.floor(eased * target);
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    } else {
+                        counter.textContent = target;
+                    }
+                }
+                requestAnimationFrame(update);
+            });
+        }
+
+        // 6. Scroll-Reveal Animations via IntersectionObserver
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Start counters when DOM is ready
+        window.addEventListener('DOMContentLoaded', animateCounters);
+    </script>
+</body>
+</html>
